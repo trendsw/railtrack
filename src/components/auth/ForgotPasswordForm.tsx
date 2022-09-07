@@ -18,7 +18,9 @@ export const ForgotPasswordForm: React.FC = () => {
     setErrorMessage(undefined);
     setLoading(true);
 
-    const { data, error } = await supabaseClient.auth.api.resetPasswordForEmail(email);
+    const { data, error } = await supabaseClient.auth.api.resetPasswordForEmail(email, {
+      redirectTo: process.env.NEXT_PUBLIC_APP_URL + '/auth/set',
+    });
 
     setLoading(false);
 
