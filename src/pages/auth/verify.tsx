@@ -1,7 +1,7 @@
 import type { GetServerSideProps, NextPage } from 'next';
 
 import { AuthWrapper } from '@/components/auth/AuthWrapper';
-import { getLocaleProps } from '@/utils/locales';
+import { protectedAuthWithLocales } from '@/utils/protectedLocales';
 
 const Verify: NextPage = () => {
   return (
@@ -12,7 +12,7 @@ const Verify: NextPage = () => {
 };
 
 export const getServerSideProps: GetServerSideProps = (ctx) => {
-  return getLocaleProps(ctx);
+  return protectedAuthWithLocales(ctx);
 };
 
 export default Verify;
